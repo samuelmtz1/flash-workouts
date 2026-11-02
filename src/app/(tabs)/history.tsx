@@ -2,13 +2,13 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Screen } from '@/components/ui/Layout';
 import { Heading } from '@/components/ui/Typography';
 
-export default function Planner() {
+export default function History() {
   return (
     <Screen>
-      <Heading level="page">Calendario</Heading>
+      <Heading level="page">Historial</Heading>
       <EmptyState
         title="Tu mes, día por día"
-        body="Cada día que entrenes se marcará aquí, y podrás agregar una foto para ver el mes completo como un mosaico. Llega en la versión 0.4."
+        body="Cada día que entrenes se marcará en el calendario y podrás agregar una foto. Aquí también verás tu peso, tus medidas y tus récords, todo opcional."
       />
     </Screen>
   );

@@ -21,6 +21,8 @@ export type Colors = {
   warningText: string;
   error: string;
   errorText: string;
+  // Solo para el músculo primario en el mapa muscular; nunca como texto.
+  muscle: string;
 };
 
 export const themes: Record<ThemeName, Colors> = {
@@ -41,6 +43,7 @@ export const themes: Record<ThemeName, Colors> = {
     warningText: '#8F5A1E',
     error: '#A64B45',
     errorText: '#93433D',
+    muscle: '#DB502C', // kit: #FF663B (2.91:1 sobre surface, no llega a 3:1)
   },
   dark: {
     background: '#111111',
@@ -59,6 +62,7 @@ export const themes: Record<ThemeName, Colors> = {
     warningText: '#E2AE60',
     error: '#E17B73',
     errorText: '#E17B73',
+    muscle: '#FF663B',
   },
 };
 

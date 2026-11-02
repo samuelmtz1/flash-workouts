@@ -28,7 +28,7 @@ export default function Today() {
       <EmptyState
         title="Todavía no tienes una rutina"
         body="Cuando cargues tu rutina, aquí verás la sesión de hoy con lo que toca, cuántas series y un botón para empezar."
-        action={<Button label="Ir a Entrenar" variant="outline" onPress={() => router.navigate('/train')} />}
+        action={<Button label="Ir a Programas" variant="outline" onPress={() => router.navigate('/programs')} />}
       />
     </Screen>
   );

@@ -7,7 +7,9 @@ Una app web para seguir tu rutina de gimnasio: qué toca hoy, cómo se hace cada
 
 App: https://flash-workouts.samymartinez01.workers.dev
 
-Estado: v0.1 (base). La importación de rutinas llega en v0.2.
+Secciones: Inicio (qué toca hoy), Programas (tu rutina), Explorar (mapa muscular y biblioteca de ejercicios), Historial (calendario con fotos y métricas) y Perfil.
+
+Estado: v0.1 publicada. La v0.2 está en curso: ya tiene la navegación nueva y el mapa muscular en Explorar; faltan la importación de rutinas, la biblioteca y las fichas.
 
 ## Desarrollo
 
@@ -33,5 +35,6 @@ Los headers de seguridad están en `public/_headers`. Ver `docs/SECURITY.md`.
 
 ## Documentación
 
-- `docs/DESIGN.md`: sistema de diseño.
+- `docs/DESIGN.md`: sistema de diseño, incluido qué se adopta del kit FLASH V3 y qué no.
 - `docs/SECURITY.md`: modelo de amenazas, headers y checklist.
+- `CHANGELOG.md`: cambios por versión.

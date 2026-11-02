@@ -1,5 +1,12 @@
 # Changelog
 
+## Sin publicar (release/0.2.0)
+
+- Navegación del kit FLASH V3: Inicio, Programas, Explorar, Historial y Perfil. Historial junta el calendario y las métricas.
+- Mapa muscular propio con vista frontal y posterior y 15 grupos; primario en naranja, secundario con trama.
+- Explorar: el mapa filtra por músculo, con una lista de botones equivalente para teclado y lectores de pantalla.
+- Token `muscle` para el mapa, ajustado en modo claro para llegar a 3:1.
+
 ## 0.1.0 (2026-11-02)
 
 Base del proyecto.

@@ -57,13 +57,14 @@ npx expo install <paquete>                # siempre así, no npm install (versio
 
 ## Estructura
 
-- `src/app/`: rutas. `(tabs)/` son las 5 secciones del kit FLASH V3: Inicio (`index.tsx`), Programas (`programs.tsx`), Explorar (`explore.tsx`), Historial (`history.tsx`, calendario y métricas) y Perfil. `onboarding.tsx` y `+not-found.tsx` fuera de las pestañas.
+- `src/app/`: rutas. `(tabs)/` son las 5 secciones del kit FLASH V3: Inicio (`index.tsx`, Plan de hoy), Programas (`programs.tsx`), Explorar (`explore.tsx`), Historial (`history.tsx`, calendario y métricas) y Perfil. Fuera de las pestañas: `onboarding.tsx`, `import.tsx` (cargar o editar rutina), `routine/[id].tsx`, `exercise/[id].tsx` (ficha), `workout.tsx` (entreno) y `+not-found.tsx`.
 - `src/components/ui/`: primitivas (Typography, Button, Field, Segmented, Layout, EmptyState, Hatch, Chip). `src/components/muscle/MuscleMap.tsx`: mapa muscular; sus regiones y lógica en `src/lib/muscles.ts`. `src/components/nav/NavButton.tsx`: botón de la navegación.
 - `src/theme/`: `tokens.ts` (colores, fuentes, escala, espaciado; `muscle` solo para el mapa) y `ThemeProvider` (sistema, claro u oscuro; en web también pinta el fondo del documento y `--focus-ring`).
-- `src/stores/preferences.ts`: perfil y preferencias en localStorage. Los datos de entrenamiento y las fotos irán a IndexedDB (`src/lib/db`, v0.2).
-- `src/lib/`: lógica pura con tests en `__tests__/` (importa `describe/it/expect` de `@jest/globals`).
+- `src/stores/preferences.ts`: perfil y preferencias en localStorage. `src/stores/training.ts`: rutinas, sesiones, rutina activa y descansos recordados, en memoria y guardados en IndexedDB (`src/lib/db`).
+- `src/lib/`: lógica pura con tests en `__tests__/` (importa `describe/it/expect` de `@jest/globals`). `routine/`: modelo (`model.ts`), lector (`parse.ts`), calendario (`schedule.ts`), cola de series del entreno (`steps.ts`), sesiones (`sessions.ts`), Plan de hoy (`today.ts`) y textos del formato Flash (`flashFormat.ts`). `library/`: biblioteca de ejercicios y búsqueda de ficha por nombre o alias.
+- `src/components/routine/` (tarjeta de día, línea de semanas) y `src/components/workout/` (check-in, serie, descanso, `useCountdown`).
 - `public/`: `index.html` propio, `_headers`, `manifest.json`, `register-sw.js`, iconos.
-- `docs/`: `DESIGN.md`, `SECURITY.md`. `docs/source/` está en `.gitignore` (material real de Samuel).
+- `docs/`: `DESIGN.md`, `SECURITY.md`, `IMPORT-FORMAT.md`. `docs/source/` está en `.gitignore` (material real de Samuel: los PDFs, el kit, su plan en formato Flash `plan-12-semanas.flash.txt` y pruebas locales en `local-tests/`).
 
 ## Despliegue
 
@@ -88,6 +89,10 @@ npx expo install <paquete>                # siempre así, no npm install (versio
 - **Rutas tipadas:** al agregar o renombrar una ruta, `tsc` falla hasta que Expo Router regenera `.expo/types/router.d.ts`. Arranca el servidor un momento (`CI=1 npx expo start --web`) y vuelve a correr `npm run check`.
 - **Mapa muscular:** el SVG responde al toque pero no al teclado. Toda pantalla que lo use para seleccionar debe ofrecer lo mismo con botones (`Chip`), como Explorar. Los inactivos llevan contorno `textSecondary` a 0.35: sin él no se distinguen en modo claro.
 - **Contraste de elementos gráficos:** un relleno que transmite información necesita 3:1 contra su fondo (no 4.5:1). Por eso `muscle` es `#DB502C` en claro.
+- **Compilador de React en el lint:** `react-hooks/set-state-in-effect`, `purity` e `immutability` fallan con `setState` dentro de un efecto, `Date.now()` en el render o variables reasignadas en el render. Los temporizadores actualizan el estado desde el callback del intervalo (`useCountdown`).
+- **IndexedDB en tests:** jsdom no trae `structuredClone`, que usa `fake-indexeddb`; el test le pone un polyfill con JSON.
+- **`docs/source/` fuera de todo:** está excluida de `tsc`, ESLint, Jest, Prettier y secretlint (el kit trae TypeScript que no compila y base64). Las pruebas locales con material real viven en `docs/source/local-tests/` y se corren con `npx jest --testPathIgnorePatterns=/node_modules/ --runTestsByPath <archivo>`.
+- **Playwright y pestañas:** las pantallas de las pestañas siguen montadas aunque estén ocultas; usa selectores `text=... >> visible=true`.
 - **Pruebas locales de headers:** la CSP incluye `upgrade-insecure-requests`, así que sobre `http://` Chrome intenta cargar recursos por HTTPS y fallan. Prueba con `wrangler dev --local-protocol https` e `ignoreHTTPSErrors`. Con `curl -I` sin headers de navegación (`Sec-Fetch-Mode: navigate`), las rutas SPA parecen no tener CSP: es un falso negativo.
 
 ## Entorno (Mac de Samuel)
@@ -99,29 +104,34 @@ npx expo install <paquete>                # siempre así, no npm install (versio
 
 ## Estado actual
 
-- **v0.1.0 publicada** (2026-11-02, tag `v0.1.0`): tokens y fuentes del documento de diseño con ajustes de contraste AA, tema sistema/claro/oscuro, 5 secciones (barra inferior en móvil, lateral desde 1024 px) con estados vacíos honestos, onboarding (solo el nombre es obligatorio), perfil (nombre, tema, unidades, borrar datos), PWA instalable y offline, headers de seguridad, CI, CodeQL, Dependabot y secretlint.
-- Después del tag: fusionados los PRs de Dependabot (acciones de CI y Expo dentro del SDK 58), despliegue en Cloudflare Workers y documentación.
-- **v0.2 en curso** en la rama `release/0.2.0` (sin commit todavía): navegación del kit (Inicio, Programas, Explorar, Historial, Perfil), token `muscle`, `MuscleMap` con 15 grupos y vistas frente y espalda, Explorar con filtro por músculo (mapa y chips) y estado vacío de la biblioteca. Sigue: modelo de datos, IndexedDB, biblioteca, lista filtrada y ficha del ejercicio.
+- **v0.1.0 publicada** (2026-11-02, tag `v0.1.0`) y desplegada.
+- **v0.2 recortada** (decidido con Samuel el 2026-11-02): solo lo que necesita el entreno. La importación de PDF, la biblioteca completa (~100), las fotos de free-exercise-db, los videos y los links de rutina pasan a la v0.6.
+- **v0.2.0 lista** (tag local `v0.2.0`, rama `release/0.2.0`): modelo de datos, IndexedDB, lector y formato Flash, importador, Programas con detalle, biblioteca de 46 ejercicios con ficha, Explorar con búsqueda y rutina de ejemplo.
+- **v0.3.0 lista** (rama `release/0.3.0`): Plan de hoy, ritmo semanal, resumen previo, check-in, entreno por serie, descanso por hora de fin y cuenta regresiva.
+- Ninguna de las dos está fusionada en `main` ni desplegada: falta la revisión de Samuel en el teléfono y su permiso para hacer push.
+- El lector se probó con las dos rutinas reales: Hydrax (rotación de 5 días, etapas x3 y biseries) se lee completa sin avisos salvo el nombre; el plan de 12 semanas de Samuel está transcrito en `docs/source/plan-12-semanas.flash.txt` y se lee sin avisos.
 
 ## Roadmap
 
 Cada versión incluye las piezas del kit FLASH V3 que le tocan (entre paréntesis).
 
-| Versión | Contenido                                                                                                                                                                                                                                                                                                                                                                                                    | Estado                                                          |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| v0.1    | Base: tokens, fuentes, tema, 5 secciones con barra lateral en escritorio, onboarding, PWA, headers, CI, docs                                                                                                                                                                                                                                                                                                 | Publicada (2026-11-02), falta revisión de Samuel en el teléfono |
-| v0.2    | Navegación nueva, modelo de datos, IndexedDB, importación PDF/texto, lector con tests, editor, formato Flash más instrucciones para IA, biblioteca de ~100 ejercicios, mapa muscular, fichas, videos (abrir `frame-src` a youtube-nocookie), links de rutina, rutina demo (kit: Explorar con mapa, búsqueda y chips; ficha del ejercicio; tarjetas y detalle de Programas con la vista de semana o rotación) | En curso                                                        |
-| v0.3    | Inicio con "Plan de hoy", modo entreno (contador de series, temporizador por ejercicio, peso opcional, la vez pasada), check-in (kit: ritmo semanal contra la meta, resumen antes de entrenar, temporizador basado en hora de fin)                                                                                                                                                                           |                                                                 |
-| v0.4    | Historial: calendario mensual con fotos del usuario (sin EXIF), detalle del día, collage (kit: cuadrícula del calendario de fotos)                                                                                                                                                                                                                                                                           |                                                                 |
-| v0.5    | Historial: peso con promedio de 7 días, medidas y pruebas opcionales, récords, racha (kit: tarjetas de métricas, volumen de 8 semanas, últimas sesiones)                                                                                                                                                                                                                                                     |                                                                 |
-| v1.0    | Respaldo `.flash` y avisos, accesibilidad, auditoría completa (seguridad, Delivery Gate, web-interface-guidelines), pulido (kit: nivel y meta semanal en Perfil, recorrido automatizado con Playwright)                                                                                                                                                                                                      |                                                                 |
+| Versión | Contenido                                                                                                                                                                                                                                                                                                                             | Estado                                                          |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| v0.1    | Base: tokens, fuentes, tema, 5 secciones con barra lateral en escritorio, onboarding, PWA, headers, CI, docs                                                                                                                                                                                                                          | Publicada (2026-11-02), falta revisión de Samuel en el teléfono |
+| v0.2    | Navegación nueva, modelo de datos, IndexedDB, importación de texto, lector con tests, editor, formato Flash más instrucciones para IA, biblioteca inicial (46), mapa muscular, fichas, rutina demo (kit: Explorar con mapa, búsqueda y chips; ficha del ejercicio; tarjetas y detalle de Programas con la vista de semana o rotación) | Lista (tag `v0.2.0`), sin desplegar                             |
+| v0.3    | Inicio con "Plan de hoy", modo entreno (contador de series, temporizador por ejercicio, peso opcional, la vez pasada), check-in (kit: ritmo semanal contra la meta, resumen antes de entrenar, temporizador basado en hora de fin)                                                                                                    | Lista, sin desplegar                                            |
+| v0.4    | Historial: calendario mensual con fotos del usuario (sin EXIF), detalle del día, collage (kit: cuadrícula del calendario de fotos)                                                                                                                                                                                                    |                                                                 |
+| v0.5    | Historial: peso con promedio de 7 días, medidas y pruebas opcionales, récords, racha (kit: tarjetas de métricas, volumen de 8 semanas, últimas sesiones)                                                                                                                                                                              |                                                                 |
+| v0.6    | Importación de PDF (pdf.js), biblioteca de ~100 ejercicios, fotos de free-exercise-db en duotono, videos (abrir `frame-src` a youtube-nocookie), links de rutina (fragmento `#` comprimido)                                                                                                                                           |                                                                 |
+| v1.0    | Respaldo `.flash` y avisos, accesibilidad, auditoría completa (seguridad, Delivery Gate, web-interface-guidelines), pulido (kit: nivel y meta semanal en Perfil, recorrido automatizado con Playwright)                                                                                                                               |                                                                 |
 
 ## Pendientes de Samuel
 
 - Revisar la v0.1 en su teléfono (instalada con "Añadir a pantalla de inicio").
 - Confirmar mayúsculas o sentence case en botones (hoy: sentence case).
 - Logo propio (opcional; hoy hay un icono "FW" provisional).
-- Aprobar la lista de canales de YouTube (al arrancar la v0.2).
-- Guardar la carpeta del kit FLASH V3 en `docs/source/flash-kit-v3/` (ignorada por git: trae fotos en base64 que no deben llegar al repo público).
+- Aprobar la lista de canales de YouTube (al arrancar la v0.6).
+- Revisar la v0.2 y la v0.3 en su teléfono y autorizar el push y el despliegue.
+- Cargar su plan: pegar el texto de `docs/source/plan-12-semanas.flash.txt` en Programas, Cargar rutina.
 - Revisar en el teléfono la navegación nueva y el mapa muscular de Explorar.
 - Opcional: decidir si quiere favoritos y el brandmark de rayo del kit (hoy fuera).

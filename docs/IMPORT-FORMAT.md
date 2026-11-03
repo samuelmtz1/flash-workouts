@@ -36,17 +36,17 @@ Módulo: M1
 
 ## Encabezado
 
-| Línea                                      | Significado                                                                              |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `# Nombre`                                 | Nombre de la rutina. Si falta, el importador lo pide.                                    |
-| `Autor: ...`                               | Coach o autor (opcional).                                                                |
-| `Calendario: semanal` o `rotación`         | Si falta, es semanal cuando los días son días de la semana y rotación en otro caso.      |
-| `Inicio: AAAA-MM-DD`                       | Solo semanal. La semana 1 empieza el lunes de esa fecha. También acepta `DD/MM/AAAA`.    |
-| `Descanso: 90 s`                           | Descanso por defecto entre series (90 s si no se indica).                                |
+| Línea                                        | Significado                                                                               |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `# Nombre`                                   | Nombre de la rutina. Si falta, el importador lo pide.                                     |
+| `Autor: ...`                                 | Coach o autor (opcional).                                                                 |
+| `Calendario: semanal` o `rotación`           | Si falta, es semanal cuando los días son días de la semana y rotación en otro caso.       |
+| `Inicio: AAAA-MM-DD`                         | Solo semanal. La semana 1 empieza el lunes de esa fecha. También acepta `DD/MM/AAAA`.     |
+| `Descanso: 90 s`                             | Descanso por defecto entre series (90 s si no se indica).                                 |
 | `Fase: nombre, N semanas, descarga al final` | Una línea por fase, en orden. "descarga" marca la última semana de la fase como descarga. |
-| `Descarga: 2 series`                       | Tope de series en semanas de descarga (2 por defecto). No aplica a los módulos.          |
-| `Semana N: texto`                          | Nota general de esa semana; se muestra en Inicio.                                        |
-| `Nota: texto`                              | Nota de la rutina, del día o del bloque, según dónde esté.                               |
+| `Descarga: 2 series`                         | Tope de series en semanas de descarga (2 por defecto). No aplica a los módulos.           |
+| `Semana N: texto`                            | Nota general de esa semana; se muestra en Inicio.                                         |
+| `Nota: texto`                                | Nota de la rutina, del día o del bloque, según dónde esté.                                |
 
 ## Días, módulos y bloques
 
@@ -58,18 +58,18 @@ Módulo: M1
 
 Cada ejercicio empieza con `- `, `• ` o `1. `. Una etiqueta como `A1` o `P2` al inicio se conserva para mostrarla.
 
-| Escritura                     | Lectura                                                          |
-| ----------------------------- | ---------------------------------------------------------------- |
-| `Press banca x 5`             | 5 repeticiones; las series vienen del bloque (`x3`)               |
-| `Fondos 3x6-10`               | 3 series de 6 a 10                                                |
-| `Plancha: 3x30 s`             | 3 series de 30 segundos (con cuenta regresiva en el entreno)      |
-| `Sentadilla búlgara: 3x8-12/pierna` | por lado                                                    |
-| `Power clean x 8-6-4`         | escalera: un valor por serie                                      |
-| `A - B x 10 - 12s`            | biserie: A hace 10 repeticiones y B 12 segundos, alternados       |
-| `Ejercicio \| 4x3-5 \| 5x4-7` | una prescripción por fase, en el orden de las líneas `Fase:`      |
-| `-` en una columna            | el ejercicio no se hace en esa fase                               |
-| `4x3-5 · bajada 3 s · descanso 2 min` | lo que sigue a ` · ` es nota; `descanso N` fija el descanso |
-| `  S2: 35 min · trote`        | prescripción de la semana 2; reemplaza la de la fase              |
+| Escritura                             | Lectura                                                      |
+| ------------------------------------- | ------------------------------------------------------------ |
+| `Press banca x 5`                     | 5 repeticiones; las series vienen del bloque (`x3`)          |
+| `Fondos 3x6-10`                       | 3 series de 6 a 10                                           |
+| `Plancha: 3x30 s`                     | 3 series de 30 segundos (con cuenta regresiva en el entreno) |
+| `Sentadilla búlgara: 3x8-12/pierna`   | por lado                                                     |
+| `Power clean x 8-6-4`                 | escalera: un valor por serie                                 |
+| `A - B x 10 - 12s`                    | biserie: A hace 10 repeticiones y B 12 segundos, alternados  |
+| `Ejercicio \| 4x3-5 \| 5x4-7`         | una prescripción por fase, en el orden de las líneas `Fase:` |
+| `-` en una columna                    | el ejercicio no se hace en esa fase                          |
+| `4x3-5 · bajada 3 s · descanso 2 min` | lo que sigue a `·` es nota; `descanso N` fija el descanso    |
+| `  S2: 35 min · trote`                | prescripción de la semana 2; reemplaza la de la fase         |
 
 ## Qué marca el lector
 

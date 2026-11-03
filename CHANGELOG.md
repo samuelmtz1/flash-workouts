@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 (2026-11-02)
+
+Inicio y modo entreno.
+
+- Inicio con el Plan de hoy: día que toca según el calendario (semanal o rotación), semana y fase, aviso de descarga, nota de la semana, ejercicios y series, y "Elegir otro día". Estados de descanso con el próximo entrenamiento, plan por empezar, plan terminado y sesión en curso.
+- Ritmo semanal: días entrenados contra la meta (los días con entrenamiento de la rutina), con los días de descanso en trama.
+- Resumen antes de entrenar y check-in omitible en una hoja: dolor (círculo, triángulo y cuadrado con color y texto), sueño, ánimo y nota. El rojo muestra el criterio de detenerse y consultar.
+- Entreno con contador por serie: un toque registra la serie, con repeticiones ajustables, peso opcional y "La vez pasada". Las biseries y superseries se alternan por ronda.
+- Temporizador de descanso basado en hora de fin, con -15 s, +15 s (se recuerda por ejercicio) y saltar. 30 s entre ejercicios de una misma ronda.
+- Cuenta regresiva en ejercicios por tiempo; se registra sola al terminar, salvo si es por lado.
+- Lista del día para saltar a cualquier ejercicio, deshacer la última serie, salir sin perder la sesión, terminar o descartar. La pantalla se mantiene encendida donde el navegador lo permite.
+
 ## 0.2.0 (2026-11-02)
 
 Rutinas, biblioteca y fichas. Versión recortada: la importación de PDF, la biblioteca completa, los videos y los links de rutina pasan a la v0.6.

@@ -31,6 +31,7 @@ function Navigator() {
           <Stack.Screen name="import" />
           <Stack.Screen name="routine/[id]" />
           <Stack.Screen name="exercise/[id]" />
+          <Stack.Screen name="workout" />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded} redirectTo="/">
           <Stack.Screen name="onboarding" />

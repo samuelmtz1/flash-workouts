@@ -15,7 +15,7 @@ Este documento se revisa al cerrar cada versión, junto con `/security-review`.
 | Repositorio público | Rutinas reales o datos personales | `*.pdf` y `docs/source/` bloqueados en `.gitignore` y en el hook. Los tests usan rutinas anonimizadas |
 | Sitio | XSS o inyección | CSP estricta sin `unsafe-inline` ni `unsafe-eval` en scripts. React escapa el texto. Nunca `dangerouslySetInnerHTML` |
 | Sitio | Clickjacking | `frame-ancestors 'none'` y `X-Frame-Options: DENY` |
-| Imports (PDF, texto, respaldos, links) | Archivos maliciosos | Validación con zod, límites de tamaño y pdf.js con `isEvalSupported: false` (v0.2) |
+| Imports (texto; PDF, respaldos y links en v0.6) | Archivos maliciosos | El texto se lee como texto plano, nunca se evalúa ni se inserta como HTML; archivos de más de 500 KB se rechazan. pdf.js irá con `isEvalSupported: false` (v0.6) |
 | Dependencias | Paquete vulnerable o comprometido | Lockfile, `npm audit` en CI, Dependabot, CodeQL y pocas dependencias |
 
 ## Headers (`public/_headers`, Cloudflare Workers)
@@ -23,7 +23,7 @@ Este documento se revisa al cerrar cada versión, junto con `/security-review`.
 - `Content-Security-Policy`: `default-src 'self'`, `script-src 'self'`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' blob: data:`, `font-src 'self'`, `connect-src 'self'`, `worker-src 'self'`, `frame-src 'none'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`.
 - `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` (cámara solo en el propio sitio; micrófono, ubicación y pagos desactivados), `Cross-Origin-Opener-Policy: same-origin`.
 
-Cuando lleguen los videos (v0.2), `frame-src` se abre solo a `https://www.youtube-nocookie.com`.
+Cuando lleguen los videos (v0.6), `frame-src` se abre solo a `https://www.youtube-nocookie.com`.
 
 ### Riesgos aceptados
 
@@ -41,7 +41,7 @@ Cuando lleguen los videos (v0.2), `frame-src` se abre solo a `https://www.youtub
 - [ ] `npm run check` pasa (tipos, lint, tests, secretos).
 - [ ] `npm run audit` sin vulnerabilidades altas en producción.
 - [ ] Build sin scripts en línea en `dist/index.html`; la consola no muestra violaciones de CSP.
-- [ ] Ningún dato sale del dispositivo: la pestaña Network solo muestra el propio dominio (y youtube-nocookie al reproducir un video, desde v0.2).
+- [ ] Ningún dato sale del dispositivo: la pestaña Network solo muestra el propio dominio (y youtube-nocookie al reproducir un video, desde v0.6).
 - [ ] Toda entrada externa (archivo, texto, link) pasa por validación con esquema y límite de tamaño.
 - [ ] Sin `dangerouslySetInnerHTML`, `eval` ni `new Function`.
 - [ ] Headers verificados en el deploy (por ejemplo, con securityheaders.com).

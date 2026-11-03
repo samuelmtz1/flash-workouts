@@ -8,6 +8,7 @@ import { Card, Screen, Stack } from '@/components/ui/Layout';
 import { Body, Caption, Heading } from '@/components/ui/Typography';
 import { NAME_MAX } from '@/lib/profileForm';
 import { usePreferences, type ThemePreference, type Units } from '@/stores/preferences';
+import { useTraining } from '@/stores/training';
 
 function confirmDestructive(message: string, onConfirm: () => void) {
   if (Platform.OS === 'web') {
@@ -44,10 +45,14 @@ export default function Profile() {
   };
 
   const deleteAll = () =>
-    confirmDestructive('Se borrarán tu perfil y tus preferencias de este dispositivo. No se puede deshacer.', () => {
-      localStorage.removeItem('flash-workouts:preferences');
-      usePreferences.setState({ profile: null, theme: 'system', units: 'kg' });
-    });
+    confirmDestructive(
+      'Se borrarán tu perfil, tus rutinas, tus sesiones y tus preferencias de este dispositivo. No se puede deshacer.',
+      async () => {
+        await useTraining.getState().reset();
+        localStorage.removeItem('flash-workouts:preferences');
+        usePreferences.setState({ profile: null, theme: 'system', units: 'kg' });
+      },
+    );
 
   return (
     <Screen>
@@ -102,8 +107,8 @@ export default function Profile() {
         <Card elevated>
           <Body>Todo se guarda solo en este dispositivo.</Body>
           <Caption>
-            Flash Workouts no tiene cuentas, servidores ni analítica. Nadie más ve tu rutina, tus registros ni tus
-            fotos. El respaldo exportable llega antes de la versión 1.0.
+            Flash Workouts no tiene cuentas, servidores ni analítica. Nadie más ve tu rutina ni tus registros. El
+            respaldo exportable llega antes de la versión 1.0.
           </Caption>
         </Card>
         <Button label="Borrar mis datos" variant="outline" icon="trash-outline" onPress={deleteAll} />

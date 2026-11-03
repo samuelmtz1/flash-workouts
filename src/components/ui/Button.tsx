@@ -10,6 +10,7 @@ type Props = Omit<PressableProps, 'children' | 'style'> & {
   label: string;
   variant?: Variant;
   icon?: keyof typeof Ionicons.glyphMap;
+  size?: 'regular' | 'compact';
   style?: ViewStyle;
 };
 
@@ -17,7 +18,7 @@ type Props = Omit<PressableProps, 'children' | 'style'> & {
 // lo pone el CSS global con :focus-visible, para que no aparezca al hacer clic.
 type InteractionState = { pressed: boolean; hovered?: boolean };
 
-export function Button({ label, variant = 'primary', icon, disabled, style, ...props }: Props) {
+export function Button({ label, variant = 'primary', icon, size = 'regular', disabled, style, ...props }: Props) {
   const { colors } = useTheme();
 
   const palette = {
@@ -36,8 +37,8 @@ export function Button({ label, variant = 'primary', icon, disabled, style, ...p
         const { pressed, hovered } = state as InteractionState;
         return [
           {
-            minHeight: layout.inputHeight,
-            paddingHorizontal: 20,
+            minHeight: size === 'compact' ? layout.tapTarget : layout.inputHeight,
+            paddingHorizontal: size === 'compact' ? 14 : 20,
             borderRadius: radius.button,
             borderWidth: 1.5,
             borderColor: palette.border,

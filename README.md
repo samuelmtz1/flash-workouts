@@ -9,7 +9,7 @@ App: https://flash-workouts.samymartinez01.workers.dev
 
 Secciones: Inicio (qué toca hoy), Programas (tu rutina), Explorar (mapa muscular y biblioteca de ejercicios), Historial (calendario con fotos y métricas) y Perfil.
 
-Estado: v0.1 publicada. La v0.2 está en curso: ya tiene la navegación nueva y el mapa muscular en Explorar; faltan la importación de rutinas, la biblioteca y las fichas.
+Estado: v0.2 lista (rutinas, importador, biblioteca y fichas). Detalle en `CHANGELOG.md`.
 
 ## Desarrollo
 

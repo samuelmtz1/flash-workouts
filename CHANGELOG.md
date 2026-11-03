@@ -1,11 +1,19 @@
 # Changelog
 
-## Sin publicar (release/0.2.0)
+## 0.2.0 (2026-11-02)
+
+Rutinas, biblioteca y fichas. Versión recortada: la importación de PDF, la biblioteca completa, los videos y los links de rutina pasan a la v0.6.
 
 - Navegación del kit FLASH V3: Inicio, Programas, Explorar, Historial y Perfil. Historial junta el calendario y las métricas.
 - Mapa muscular propio con vista frontal y posterior y 15 grupos; primario en naranja, secundario con trama.
-- Explorar: el mapa filtra por músculo, con una lista de botones equivalente para teclado y lectores de pantalla.
-- Token `muscle` para el mapa, ajustado en modo claro para llegar a 3:1.
+- Modelo de datos: biblioteca, rutina y sesión separadas. Calendario por rotación o semanal con fecha de inicio, fases con prescripción propia y semanas de descarga, módulos reutilizables, biseries, superseries y circuitos, y prescripción por semana (cardio e intervalos).
+- IndexedDB local para rutinas y sesiones, sin dependencias. "Borrar mis datos" también lo vacía.
+- Lector local por reglas: entiende el formato Flash (`docs/IMPORT-FORMAT.md`) y texto copiado de un PDF, ignora portadas y pies de página repetidos y marca en ámbar lo dudoso con su número de línea.
+- Importador con vista previa en vivo, apertura de archivos de texto, fecha de inicio y "Copiar instrucciones para tu IA".
+- Programas: lista de rutinas, rutina activa, detalle con la línea de semanas por fase (descargas con trama), días con la prescripción de cada fase, editar el texto y borrar.
+- Biblioteca de 46 ejercicios con ficha: músculos en el mapa, equipo, 3 o 4 indicaciones, errores comunes, nota orientativa y fuentes (NSCA, ExRx, ACE).
+- Explorar: búsqueda por nombre en español o inglés y filtro por músculo con el mapa o con botones.
+- Rutina de ejemplo de cuerpo completo con peso corporal, marcada como ejemplo.
 
 ## 0.1.0 (2026-11-02)
 

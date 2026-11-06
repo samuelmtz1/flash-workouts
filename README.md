@@ -1,5 +1,7 @@
 # Flash Workouts
 
+> **English summary:** Flash Workouts is an installable gym routine app that works offline. It has no accounts or servers, so your data stays on your device. I built it with Claude Code and reviewed the results. [Open the app](https://flash-workouts.samymartinez01.workers.dev). The interface is in Spanish.
+
 Una app web para seguir tu rutina de gimnasio: qué toca hoy, cómo se hace cada ejercicio y cuánto llevas. Funciona en el teléfono como app instalada y sin conexión.
 
 - Sin cuentas ni servidores: tus datos y fotos se quedan en tu dispositivo.

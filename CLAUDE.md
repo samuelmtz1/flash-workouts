@@ -108,7 +108,7 @@ npx expo install <paquete>                # siempre así, no npm install (versio
 - **v0.2 recortada** (decidido con Samuel el 2026-11-02): solo lo que necesita el entreno. La importación de PDF, la biblioteca completa (~100), las fotos de free-exercise-db, los videos y los links de rutina pasan a la v0.6.
 - **v0.2.0 lista** (tag local `v0.2.0`, rama `release/0.2.0`): modelo de datos, IndexedDB, lector y formato Flash, importador, Programas con detalle, biblioteca de 46 ejercicios con ficha, Explorar con búsqueda y rutina de ejemplo.
 - **v0.3.0 lista** (rama `release/0.3.0`): Plan de hoy, ritmo semanal, resumen previo, check-in, entreno por serie, descanso por hora de fin y cuenta regresiva.
-- Ninguna de las dos está fusionada en `main` ni desplegada: falta la revisión de Samuel en el teléfono y su permiso para hacer push.
+- Samuel dio permiso de publicar ambas el 2026-11-05. Falta su revisión en el teléfono.
 - El lector se probó con las dos rutinas reales: Hydrax (rotación de 5 días, etapas x3 y biseries) se lee completa sin avisos salvo el nombre; el plan de 12 semanas de Samuel está transcrito en `docs/source/plan-12-semanas.flash.txt` y se lee sin avisos.
 
 ## Roadmap

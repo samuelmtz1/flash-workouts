@@ -7,10 +7,10 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, layout, space } from '@/theme/tokens';
 
 const sections = [
-  { name: 'index', href: '/', label: 'Hoy', icon: 'today-outline', iconActive: 'today' },
-  { name: 'train', href: '/train', label: 'Entrenar', icon: 'barbell-outline', iconActive: 'barbell' },
-  { name: 'progress', href: '/progress', label: 'Progreso', icon: 'stats-chart-outline', iconActive: 'stats-chart' },
-  { name: 'planner', href: '/planner', label: 'Calendario', icon: 'calendar-outline', iconActive: 'calendar' },
+  { name: 'index', href: '/', label: 'Inicio', icon: 'home-outline', iconActive: 'home' },
+  { name: 'programs', href: '/programs', label: 'Programas', icon: 'barbell-outline', iconActive: 'barbell' },
+  { name: 'explore', href: '/explore', label: 'Explorar', icon: 'body-outline', iconActive: 'body' },
+  { name: 'history', href: '/history', label: 'Historial', icon: 'calendar-outline', iconActive: 'calendar' },
   { name: 'profile', href: '/profile', label: 'Perfil', icon: 'person-outline', iconActive: 'person' },
 ] as const;
 

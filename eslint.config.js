@@ -5,6 +5,6 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'node_modules/*', 'workbox-config.js', 'public/register-sw.js'],
+    ignores: ['dist/*', 'node_modules/*', 'docs/source/*', 'workbox-config.js', 'public/register-sw.js'],
   },
 ]);

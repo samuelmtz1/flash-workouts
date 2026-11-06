@@ -13,6 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { usePreferences, usePreferencesHydrated } from '@/stores/preferences';
+import { useTraining } from '@/stores/training';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 
 SplashScreen.preventAutoHideAsync();
@@ -27,6 +28,10 @@ function Navigator() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
         <Stack.Protected guard={onboarded} redirectTo="/onboarding">
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="import" />
+          <Stack.Screen name="routine/[id]" />
+          <Stack.Screen name="exercise/[id]" />
+          <Stack.Screen name="workout" />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded} redirectTo="/">
           <Stack.Screen name="onboarding" />
@@ -52,6 +57,11 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
   }, [ready]);
+
+  // Rutinas y sesiones desde IndexedDB; cada pantalla muestra su estado de carga.
+  useEffect(() => {
+    void useTraining.getState().load();
+  }, []);
 
   if (!ready) return null;
 

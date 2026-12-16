@@ -1,5 +1,9 @@
 # Changelog
 
+## Sin versión (2026-12-16)
+
+- Dependencias: `npm audit fix` actualiza `cross-spawn` y `ws` (vulnerabilidades crítica y alta en herramientas de Expo). La v0.2.0 y la v0.3.0 quedan publicadas.
+
 ## 0.3.0 (2026-11-02)
 
 Inicio y modo entreno.
